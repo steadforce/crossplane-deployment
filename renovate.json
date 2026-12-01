@@ -6,5 +6,17 @@
   ],
   "postUpdateOptions": [
     "helmUpdateSubChartArchives"
+  ],
+  "packageRules": [
+    {
+      "description": "Crossplane core and the providers are upgraded one minor version at a time (see the crossplane-stepwise-upgrade skill): one pull request per minor version, none is skipped",
+      "matchPackageNames": [
+        "crossplane",
+        "xpkg.upbound.io/**"
+      ],
+      "separateMinorPatch": true,
+      "separateMultipleMajor": true,
+      "separateMultipleMinor": true
+    }
   ]
 }
