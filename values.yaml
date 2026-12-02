@@ -14,10 +14,13 @@ providers:
       registry: xpkg.upbound.io
       repository: upbound/provider-aws-s3
       tag: v2.8.2
+    # soft limit of the Go runtime, about 83 % of the memory limit: the garbage collector works harder near it
+    # instead of the kernel killing the pod (OOMKilled) while the provider starts
+    goMemLimit: 640MiB
     resources:
       limits:
         cpu: 1000m
-        memory: 1Gi
+        memory: 768Mi
       requests:
         cpu: 50m
         memory: 160Mi
@@ -34,10 +37,11 @@ providers:
         cpu: 50m
         memory: 160Mi
   default:
+    goMemLimit: 640MiB
     resources:
       limits:
         cpu: 1000m
-        memory: 1Gi
+        memory: 768Mi
       requests:
         cpu: 50m
         memory: 128Mi

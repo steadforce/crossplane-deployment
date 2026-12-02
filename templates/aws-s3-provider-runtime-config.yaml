@@ -13,4 +13,9 @@ spec:
           containers:
           - name: package-runtime
             resources: {{ toYaml .Values.providers.awsS3.resources | nindent 14 }}
+            {{- with .Values.providers.awsS3.goMemLimit }}
+            env:
+            - name: GOMEMLIMIT
+              value: {{ . | quote }}
+            {{- end }}
 {{ end }}

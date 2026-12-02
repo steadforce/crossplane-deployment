@@ -67,16 +67,19 @@ tests:
   - ../values-production.yaml
   asserts: *awsS3ProviderResourcesAssert
 
-- it: sets the raised aws-s3-provider memory limit in development
+- it: sets the raised aws-s3-provider memory limit and GOMEMLIMIT in development
   values:
   - *subchartOverrideValuesFile
   - ../values-development.yaml
   asserts: &awsS3ProviderMemoryLimitAssert
   - equal:
       path: spec.deploymentTemplate.spec.template.spec.containers[?(@.name == "package-runtime")].resources.limits.memory
-      value: 1Gi
+      value: 768Mi
+  - equal:
+      path: spec.deploymentTemplate.spec.template.spec.containers[?(@.name == "package-runtime")].env[?(@.name == "GOMEMLIMIT")].value
+      value: 640MiB
 
-- it: sets the raised aws-s3-provider memory limit in production
+- it: sets the raised aws-s3-provider memory limit and GOMEMLIMIT in production
   values:
   - *subchartOverrideValuesFile
   - ../values-production.yaml
