@@ -1,6 +1,6 @@
 dependencies:
 - name: crossplane
   repository: https://charts.crossplane.io/stable
-  version: 2.2.7
-digest: sha256:6a13be82c885fb010ddae4e91571fc3cfc4bba05224ad5f49dfaf4171d099840
-generated: "2026-12-01T14:07:56.696448174Z"
+  version: 2.3.8
+digest: sha256:86b7a97d4e8eb416b4b1ff6f8ad0c5abd549e94d57b303dbd61fc9643fdfac78
+generated: "2026-12-01T22:58:39.881666096Z"
