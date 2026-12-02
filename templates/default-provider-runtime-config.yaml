@@ -13,4 +13,9 @@ spec:
           containers:
           - name: package-runtime
             resources: {{ toYaml .Values.providers.default.resources | nindent 14 }}
+            {{- with .Values.providers.default.goMemLimit }}
+            env:
+            - name: GOMEMLIMIT
+              value: {{ . | quote }}
+            {{- end }}
 {{ end }}
