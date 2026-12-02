@@ -66,7 +66,7 @@ tests:
   asserts: &defaultProviderMemoryLimitAssert
   - equal:
       path: spec.deploymentTemplate.spec.template.spec.containers[?(@.name == "package-runtime")].resources.limits.memory
-      value: 512Mi
+      value: 1Gi
 
 - it: sets the raised default-provider memory limit in production
   values:

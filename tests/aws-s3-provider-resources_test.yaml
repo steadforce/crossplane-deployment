@@ -74,7 +74,7 @@ tests:
   asserts: &awsS3ProviderMemoryLimitAssert
   - equal:
       path: spec.deploymentTemplate.spec.template.spec.containers[?(@.name == "package-runtime")].resources.limits.memory
-      value: 512Mi
+      value: 1Gi
 
 - it: sets the raised aws-s3-provider memory limit in production
   values:

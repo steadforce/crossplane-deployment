@@ -17,7 +17,7 @@ providers:
     resources:
       limits:
         cpu: 1000m
-        memory: 512Mi
+        memory: 1Gi
       requests:
         cpu: 50m
         memory: 160Mi
@@ -37,7 +37,7 @@ providers:
     resources:
       limits:
         cpu: 1000m
-        memory: 512Mi
+        memory: 1Gi
       requests:
         cpu: 50m
         memory: 128Mi
